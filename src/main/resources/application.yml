@@ -17,10 +17,6 @@ spring:
     port: 5672
     username: guest
     password: guest
-    listener:
-      simple:
-        acknowledge-mode: manual     # 手动 ACK
-        prefetch: 1                  # 每次只取一条，公平分发
 
 mybatis:
   mapper-locations: classpath:mapper/*.xml

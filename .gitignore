@@ -10,5 +10,8 @@ target/
 .DS_Store
 Thumbs.db
 
+# Redis
+dump.rdb
+
 # Claude Code
 .claude/

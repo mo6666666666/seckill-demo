@@ -28,3 +28,12 @@ CREATE TABLE IF NOT EXISTS seckill_order (
 -- 插入测试商品（库存100，秒杀时间跨度一年方便测试）
 INSERT INTO goods (name, stock, price, start_time, end_time)
 VALUES ('iPhone 16 秒杀测试', 100, 0.01, NOW(), DATE_ADD(NOW(), INTERVAL 365 DAY));
+
+-- 死信告警表
+CREATE TABLE IF NOT EXISTS seckill_alert (
+    id           BIGINT       NOT NULL AUTO_INCREMENT COMMENT '告警ID',
+    queue_name   VARCHAR(100) NOT NULL DEFAULT '' COMMENT '来源队列名',
+    message_body TEXT         COMMENT '消息内容',
+    create_time  DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    PRIMARY KEY (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='死信告警表';

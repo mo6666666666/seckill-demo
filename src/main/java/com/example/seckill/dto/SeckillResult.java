@@ -27,4 +27,12 @@ public class SeckillResult {
     public static SeckillResult duplicate() {
         return new SeckillResult(3, "请勿重复秒杀", null);
     }
+
+    public static SeckillResult error(Integer code, String message) {
+        return new SeckillResult(code, message, null);
+    }
+
+    public static SeckillResult productNotExists() {
+        return new SeckillResult(4, "商品不存在", null);
+    }
 }
